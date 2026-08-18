@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมแปลงสกุลเงิน แบบสองทิศทาง</title>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-card">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="icon-badge">
+                <i class="fa-solid fa-coins"></i>
+            </div>
+            <h2>โปรแกรมแปลงสกุลเงิน แบบสองทิศทาง</h2>
+            <p id="last-updated" class="update-time"><i class="fa-regular fa-clock"></i> เวลาที่อัปเดตล่าสุด: กำลังโหลด...</p>
+        </div>
+
+        <!-- Converter Box -->
+        <div class="converter-container">
+            <!-- Source Currency -->
+            <div class="input-card">
+                <label for="amount-one">จำนวนเงินต้นทาง</label>
+                <div class="input-group">
+                    <select id="currency-one">
+                        <option value="USD" selected>🇺🇸 USD</option>
+                        <option value="THB">🇹🇭 THB</option>
+                        <option value="EUR">🇪🇺 EUR</option>
+                        <option value="JPY">🇯🇵 JPY</option>
+                        <option value="GBP">🇬🇧 GBP</option>
+                    </select>
+                    <input type="number" id="amount-one" placeholder="0.00" step="any">
+                </div>
+            </div>
+
+            <!-- Swap Circle Icon -->
+            <div class="swap-wrapper">
+                <div class="swap-btn" title="สลับสกุลเงิน">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+            </div>
+
+            <!-- Target Currency -->
+            <div class="input-card">
+                <label for="amount-two">จำนวนเงินปลายทาง</label>
+                <div class="input-group">
+                    <select id="currency-two">
+                        <option value="THB" selected>🇹🇭 THB</option>
+                        <option value="USD">🇺🇸 USD</option>
+                        <option value="EUR">🇪🇺 EUR</option>
+                        <option value="JPY">🇯🇵 JPY</option>
+                        <option value="GBP">🇬🇧 GBP</option>
+                    </select>
+                    <input type="number" id="amount-two" placeholder="0.00" step="any">
+                </div>
+            </div>
+        </div>
+
+        <!-- Rate Display Banner -->
+        <div class="rate-banner">
+            <i class="fa-solid fa-chart-line"></i>
+            <span id="rate">1 USD = - THB</span>
+        </div>
+
+        <!-- Action Button -->
+        <button id="clear-btn" class="btn btn-secondary">
+            <i class="fa-solid fa-rotate-left"></i> ล้างข้อมูล
+        </button>
+
+        <!-- History Section -->
+        <div class="history-card">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> ประวัติการแปลงเงินย้อนหลัง</h3>
+                <span class="badge">สูงสุด 10 รายการ</span>
+            </div>
+            
+            <ul id="history-list">
+                <li class="empty-msg">ยังไม่มีประวัติการแปลงเงิน</li>
+            </ul>
+
+            <button id="clear-history-btn" class="btn btn-danger">
+                <i class="fa-solid fa-trash-can"></i> ล้างประวัติทั้งหมด
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
